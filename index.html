@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Estratégia Saúde da Família - Iguape</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <img class="banner-fixed" src="banner.jpg" alt="Banner do posto de saúde Iguape">
+    <div class="banner-text">
+      <h1>Estratégia Saúde da Família - Iguape</h1>
+      <p>Projeto de Extensão - Tecnologia aplicada à Inclusão Digital (ODS)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="schedule">
+      <h2>Cronograma Semanal</h2>
+      <table id="scheduleTable">
+        <thead>
+          <tr><th>Dia</th><th>Data</th><th>Médico</th><th>Horário</th><th>Observações</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Segunda</td><td><input type="date" data-key="mon_date_input"></td><td data-key="mon_doc"></td><td data-key="mon_time"></td><td data-key="mon_note"></td></tr>
+          <tr><td>Terça</td><td><input type="date" data-key="tue_date_input"></td><td data-key="tue_doc"></td><td data-key="tue_time"></td><td data-key="tue_note"></td></tr>
+          <tr><td>Quarta</td><td><input type="date" data-key="wed_date_input"></td><td data-key="wed_doc"></td><td data-key="wed_time"></td><td data-key="wed_note"></td></tr>
+          <tr><td>Quinta</td><td><input type="date" data-key="thu_date_input"></td><td data-key="thu_doc"></td><td data-key="thu_time"></td><td data-key="thu_note"></td></tr>
+          <tr><td>Sexta</td><td><input type="date" data-key="fri_date_input"></td><td data-key="fri_doc"></td><td data-key="fri_time"></td><td data-key="fri_note"></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="mural">
+      <h2>Mural de Campanhas</h2>
+      <div class="mural-container">
+        <button class="mural-btn prev" aria-label="Anterior">&#10094;</button>
+        <div id="muralGrid" class="mural-grid">
+          <img src="imagens/mural/campanha1.svg" alt="Campanha 1">
+          <img src="imagens/mural/campanha2.svg" alt="Campanha 2">
+          <img src="imagens/mural/campanha3.svg" alt="Campanha 3">
+          <img src="imagens/mural/campanha4.svg" alt="Campanha 4">
+        </div>
+        <button class="mural-btn next" aria-label="Próxima">&#10095;</button>
+      </div>
+    </section>
+
+    <section class="map-section">
+      <h2>Localização</h2>
+      <iframe src="https://www.google.com/maps?q=Av.+Beira+Rio,+Iguape,+Ilhéus+-+BA,+45658-420&output=embed" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Projeto de Extensão - UESC | Ação Social e ODS</p>
+    <button id="loginBtn" class="btn">Área do colaborador</button>
+  </footer>
+
+  <!-- Modal Login -->
+  <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-content">
+      <h3 id="loginTitle">Login do Colaborador</h3>
+      <label for="usuarioSelect">Usuário</label>
+      <select id="usuarioSelect" aria-label="Usuário">
+        <option value="1">Colaborador 1</option>
+        <option value="2">Colaborador 2</option>
+        <option value="3">Colaborador 3</option>
+      </select>
+      <label for="passwordInput">Senha</label>
+      <input type="password" id="passwordInput" placeholder="Digite sua senha e pressione Enter">
+      <div class="modal-actions">
+        <button id="loginSubmit" class="btn">Entrar</button>
+        <button id="loginClose" class="btn ghost">Fechar</button>
+      </div>
+      <p id="loginError" class="error" role="alert"></p>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminPanel" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-content">
+      <h3 id="adminTitle">Painel do Colaborador</h3>
+
+      <h4>Editar Cronograma (datas, médico, horário, observações)</h4>
+      <table id="adminSchedule">
+        <thead><tr><th>Dia</th><th>Médico</th><th>Horário</th><th>Observações</th></tr></thead>
+        <tbody>
+          <tr><td>Segunda</td><td contenteditable data-key="mon_doc"></td><td contenteditable data-key="mon_time"></td><td contenteditable data-key="mon_note"></td></tr>
+          <tr><td>Terça</td><td contenteditable data-key="tue_doc"></td><td contenteditable data-key="tue_time"></td><td contenteditable data-key="tue_note"></td></tr>
+          <tr><td>Quarta</td><td contenteditable data-key="wed_doc"></td><td contenteditable data-key="wed_time"></td><td contenteditable data-key="wed_note"></td></tr>
+          <tr><td>Quinta</td><td contenteditable data-key="thu_doc"></td><td contenteditable data-key="thu_time"></td><td contenteditable data-key="thu_note"></td></tr>
+          <tr><td>Sexta</td><td contenteditable data-key="fri_doc"></td><td contenteditable data-key="fri_time"></td><td contenteditable data-key="fri_note"></td></tr>
+        </tbody>
+      </table>
+
+      <hr>
+      <h4>Fotos do Mural (até 10 imagens)</h4>
+      <input id="campaignUploader" type="file" accept="image/*" multiple>
+      <div id="muralPreview" aria-live="polite"></div>
+
+      <div class="modal-actions">
+        <button id="saveBtn" class="btn">Salvar Alterações</button>
+        <button id="closeAdmin" class="btn ghost">Fechar</button>
+        <button id="logoutBtn" class="btn ghost">Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

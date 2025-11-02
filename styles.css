@@ -1,0 +1,24 @@
+body {font-family: Arial, sans-serif; margin:0; background:linear-gradient(to bottom,#e0f7fa,#ffffff);}
+.site-header {position:relative; text-align:center; color:white; background:linear-gradient(90deg,#2196F3,#4CAF50,#FFEB3B); padding:20px; box-shadow:0 4px 6px rgba(0,0,0,0.1);}
+.banner-fixed {width:100%; height:220px; object-fit:cover; border-radius:8px; box-shadow:0 4px 8px rgba(0,0,0,0.2);}
+.banner-text {position:absolute; top:35%; left:50%; transform:translate(-50%,-35%); color:white; text-shadow:1px 1px 3px rgba(0,0,0,0.5);}
+.container {padding:20px; max-width:1100px; margin:auto;}
+.schedule table {width:100%; border-collapse:collapse; margin-bottom:20px; background:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+.schedule th, .schedule td {border:1px solid #ddd; padding:8px; text-align:center;}
+input[type=date] {padding:6px; width:150px; border-radius:4px; border:1px solid #ccc;}
+.mural-container {position:relative; overflow:hidden; max-width:700px; margin:20px auto; border-radius:8px; box-shadow:0 4px 8px rgba(0,0,0,0.15);}
+.mural-grid {display:flex; transition:transform 0.6s ease; width:100%;}
+.mural-grid img {width:100%; display:block; opacity:0.3; transition:opacity 0.4s, transform 0.4s; border-radius:8px;}
+.mural-grid img.active {opacity:1;}
+.mural-grid img:hover {transform:scale(1.03); opacity:1;}
+.mural-btn {position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.4); color:#fff; border:none; padding:10px; cursor:pointer; border-radius:50%; font-weight:bold;}
+.mural-btn.prev {left:10px;} .mural-btn.next {right:10px;}
+.modal {position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1000;}
+.modal.hidden {display:none;}
+.modal-content {background:#ffffff; padding:20px; border-radius:8px; width:90%; max-width:720px; max-height:90vh; overflow:auto; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.btn {background:#2196F3; color:#fff; border:none; padding:10px 14px; border-radius:6px; cursor:pointer; transition:all 0.3s ease;}
+.btn:hover {background:#4CAF50; transform:scale(1.05);}
+.btn.ghost {background:transparent; border:1px solid #bbb; color:#333;}
+.modal-actions {display:flex; gap:8px; margin-top:12px;}
+#error {color:red;}
+#muralPreview img {max-width:120px; margin:6px; border-radius:6px; box-shadow:0 2px 4px rgba(0,0,0,0.2);}
